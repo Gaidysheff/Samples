@@ -1,0 +1,1840 @@
+.directory-head {
+  margin: 50px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &__image {
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+  &__title {
+    font-size: 4rem;
+    padding: 0px 10px;
+    color: #163e6c;
+    line-height: 160%;
+    text-align: center;
+    align-items: center;
+    text-shadow: 0px 4px 3px rgba(9, 164, 211, 0.623),
+      0px 8px 13px rgba(6, 151, 199, 0.59),
+      0px 18px 23px rgba(10, 187, 211, 0.671);
+  }
+}
+
+// =============================== Buttons ================================
+
+.btn {
+  background: #163e6c;
+  color: #ebe6d6;
+  position: relative;
+  box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18,
+    -5px -5px 10px #3185d5, inset 5px 5px 8px -4px #3185d5;
+  cursor: pointer;
+
+  &:active {
+    box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18,
+      inset -6px -6px 8px 0 #3185d5, -5px -5px 10px #3185d5,
+      inset 5px 5px 8px -4px #3185d5, inset 6px 6px 8px 0 #020d18;
+  }
+}
+
+.btn_back {
+  font-size: 1.4rem;
+  width: 300px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: -100px 50px 50px 50px;
+  padding-left: 40px;
+
+  &::before {
+    content: "";
+    background: url("../../crm_app/images/icons_buttons/back.png") no-repeat;
+    width: 50px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 55%;
+    transform: translateY(-50%);
+    left: 5%;
+  }
+
+  &:hover {
+    font-size: 1.45rem;
+  }
+
+  &:hover::before {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  &:active {
+    font-size: 1.35rem;
+  }
+  &:active::before {
+    transform: translateY(-50%) scale(0.9);
+  }
+}
+
+.btn_forward {
+  font-size: 1.4rem;
+  width: 300px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: -100px 50px 50px 0;
+  padding-right: 40px;
+
+  &::after {
+    content: "";
+    background: url("../../crm_app/images/icons_buttons/forward.png") no-repeat;
+    width: 50px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 55%;
+    transform: translateY(-50%);
+    right: 5%;
+  }
+
+  &:hover {
+    font-size: 1.45rem;
+  }
+
+  &:hover::after {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  &:active {
+    font-size: 1.35rem;
+  }
+  &:active::after {
+    transform: translateY(-50%) scale(0.9);
+  }
+}
+
+.btn_back_to_list {
+  font-size: 1.4rem;
+  width: 300px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: -100px 50px 50px 50px;
+  padding-left: 40px;
+
+  &::before {
+    content: "";
+    background: url("../../crm_app/images/icons_buttons/back.png") no-repeat;
+    width: 50px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 55%;
+    transform: translateY(-50%);
+    left: 5%;
+  }
+
+  &:hover {
+    font-size: 1.45rem;
+  }
+
+  &:hover::before {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  &:active {
+    font-size: 1.35rem;
+  }
+  &:active::before {
+    transform: translateY(-50%) scale(0.9);
+  }
+}
+
+// ========================== DIRECTORY with Selected item ===========================
+
+.directory {
+  height: auto;
+  border: 2px solid #163e6c;
+  margin-bottom: 70px;
+
+  &__inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  &__content {
+    height: 70%;
+    display: flex;
+    background: url("../images/directories/wave.svg") bottom no-repeat;
+  }
+  &__set {
+    padding: 50px;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+  }
+  &__image {
+    height: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    & img {
+      height: 80%;
+      width: auto;
+    }
+  }
+
+  &__name {
+    height: auto;
+  }
+
+  &__name-db {
+    font-size: 2rem;
+    font-style: italic;
+    font-weight: bold;
+    background: #163e6c;
+    color: #ebe6d6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px;
+    height: 80%;
+    text-align: center;
+    text-shadow: 3px 4px 4px rgba(59, 177, 213, 0.623),
+      0px 8px 13px rgba(25, 158, 202, 0.59),
+      0px 18px 23px rgba(57, 199, 218, 0.671);
+    border: 1px solid #163e6c;
+    border-top: 2px solid #163e6c;
+    border-left: 2px solid #163e6c;
+    box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18;
+  }
+  &__description {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    padding: 50px;
+  }
+  &__name-title,
+  &__description-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    font-style: italic;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  &__description-db {
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    height: auto;
+    margin-bottom: 300px;
+    border: 1px solid #163e6c;
+    border-top: 2px solid #163e6c;
+    border-left: 2px solid #163e6c;
+    box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18;
+
+    p,
+    ul,
+    ol {
+      margin-bottom: 10px;
+    }
+
+    ol li {
+      margin-left: 100px;
+    }
+
+    ul li {
+      list-style-type: square;
+      margin-left: 120px;
+    }
+  }
+  &__buttons {
+    display: flex;
+    background: #163e6c;
+  }
+
+  &__change {
+    display: flex;
+  }
+
+  &__update,
+  &__delete {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    align-self: center;
+    margin: 50px auto;
+  }
+
+  &__add {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    align-self: center;
+    padding: 25px 0 100px 0;
+    background: #163e6c;
+  }
+
+  &__admin-update,
+  &__admin-delete {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    cursor: pointer;
+    position: relative;
+    font-size: 1.5rem;
+    font-weight: bold;
+    width: 400px;
+    height: 100px;
+  }
+
+  &__admin-update {
+    color: #163e6c;
+    border: 3px solid #163e6c;
+    text-shadow: 5px 5px 10px #073b6e;
+    box-shadow: 5px 5px 10px #073b6e, inset -5px -5px 8px -4px #083460;
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../../crm_app/images/icons_buttons/admin-update.png")
+        no-repeat;
+      width: 36px;
+      height: 40px;
+      display: block;
+      position: absolute;
+      top: 25px;
+      right: 25px;
+    }
+
+    &:hover {
+      transform: scale(1.1);
+      transition: all 0.5s;
+    }
+
+    &:active {
+      transform: scale(0.9);
+      transition: all 0.5s;
+    }
+  }
+
+  &__admin-delete {
+    color: #d20a11;
+    border: 3px solid #d20a11;
+    text-shadow: 5px 5px 10px #6e060a;
+    box-shadow: 5px 5px 10px #6e060a, inset -5px -5px 8px -4px #6f0e11;
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../../crm_app/images/icons_buttons/admin-delete.png")
+        no-repeat;
+      width: 36px;
+      height: 40px;
+      display: block;
+      position: absolute;
+      top: 25px;
+      right: 25px;
+    }
+
+    &:hover {
+      transform: scale(1.1);
+      transition: all 0.5s;
+    }
+
+    &:active {
+      transform: scale(0.9);
+      transition: all 0.5s;
+    }
+  }
+
+  &__admin-add {
+    color: #ebe6d6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 15px;
+    cursor: pointer;
+    position: relative;
+    font-size: 1.5rem;
+    width: 400px;
+    height: 100px;
+    border: 3px solid #ebe6d6;
+    text-shadow: 5px 5px 10px #928a72;
+    box-shadow: 5px 5px 10px #968c6c, inset -5px -5px 8px -4px #877d5b;
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../../crm_app/images/icons_buttons/admin-add-light.png")
+        no-repeat;
+      width: 34px;
+      height: 40px;
+      display: block;
+      position: absolute;
+      top: 25px;
+      right: 25px;
+    }
+
+    &:hover {
+      transform: scale(1.1);
+      transition: all 0.5s;
+    }
+
+    &:active {
+      transform: scale(0.9);
+      transition: all 0.5s;
+    }
+  }
+}
+
+// ============================ DIRECTORY with all items =============================
+
+.directories {
+  border: 2px solid #163e6c;
+  &__head {
+    &:nth-child(1) {
+      width: 20%;
+      text-align: center;
+    }
+    &:nth-child(2) {
+      width: 80%;
+    }
+  }
+
+  &__row {
+    &:nth-child(odd) {
+      background-color: #ebe6d6;
+    }
+
+    &:nth-child(even) {
+      background-color: rgba(22, 62, 108, 0.1);
+    }
+  }
+
+  &__col {
+    &:nth-child(1) {
+      width: 20%;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    &:nth-child(2) {
+      width: 80%;
+    }
+  }
+
+  &__head {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-variant-caps: petite-caps;
+    background: #163e6c;
+    color: #ebe6d6;
+    height: 70px;
+  }
+
+  &__col {
+    line-height: 1.2;
+    padding: 0 10px;
+    white-space: pre-line;
+
+    p,
+    ul,
+    ol {
+      margin-bottom: 10px;
+    }
+
+    ol {
+      margin-left: 100px;
+    }
+
+    ul li {
+      list-style-type: square;
+      margin-left: 120px;
+    }
+  }
+}
+
+.navigate-to {
+  height: 500px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  position: relative;
+  margin: -10px 0 -20px 0;
+  position: relative;
+
+  .btn {
+    margin-bottom: 65px;
+  }
+
+  .empty {
+    justify-content: start;
+    z-index: -1;
+    &::after {
+      content: "";
+      background: url("../images/directories/wave(2).svg") bottom / cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+}
+
+/* ============================== Accordion ============================== */
+
+.refbook {
+  margin: 50px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &__image {
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+  &__title {
+    font-size: 4rem;
+    padding-left: 100px;
+    color: #163e6c;
+    line-height: 160%;
+    text-align: center;
+    align-items: center;
+    text-shadow: 0px 4px 3px rgba(9, 164, 211, 0.623),
+      0px 8px 13px rgba(6, 151, 199, 0.59),
+      0px 18px 23px rgba(10, 187, 211, 0.671);
+  }
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__content {
+    max-width: 600px;
+    margin-right: 30px;
+  }
+
+  &__heading {
+    margin-bottom: 60px;
+  }
+
+  &__acc-item {
+    margin-bottom: 24px;
+  }
+
+  &__acc-item:last-child {
+    margin-bottom: 0;
+  }
+
+  &__acc-link {
+    display: block;
+  }
+
+  &__acc-head {
+    font-size: 2rem;
+    font-weight: bold;
+    display: inline-flex;
+    color: #163e6c;
+    line-height: 1.4;
+    position: relative;
+    padding-left: 50px;
+    width: 100%;
+
+    > p {
+      height: 120px;
+      background: #163e6c;
+      color: #ebe6d6;
+      width: 100%;
+      margin-left: 20px;
+      padding-left: 150px;
+      padding-right: 10px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18;
+      border-radius: 10px;
+
+      &::before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+    }
+  }
+  &__icon {
+    &-machine {
+      &::before {
+        background: url("../images/icons-refbook/ref-machine.png");
+        width: 117px;
+        height: 80px;
+      }
+    }
+
+    &-engine {
+      &::before {
+        background: url("../images/icons-refbook/ref-engine.png");
+        width: 110px;
+        height: 80px;
+      }
+    }
+
+    &-transmission {
+      &::before {
+        background: url("../images/icons-refbook/ref-transmission.png");
+        width: 80px;
+        height: 80px;
+      }
+    }
+
+    &-drive_axle {
+      &::before {
+        background: url("../images/icons-refbook/ref-drive_axle.png");
+        width: 80px;
+        height: 80px;
+      }
+    }
+
+    &-steering_axle {
+      &::before {
+        background: url("../images/icons-refbook/ref-steering_axle.png");
+        width: 80px;
+        height: 80px;
+      }
+    }
+
+    &-maintenanceType {
+      &::before {
+        background: url("../images/icons-refbook/ref-maintenance.png");
+        width: 82px;
+        height: 80px;
+      }
+    }
+
+    &-breakdown {
+      &::before {
+        background: url("../images/icons-refbook/ref-breakdown.png");
+        width: 90px;
+        height: 80px;
+      }
+    }
+
+    &-recovery_method {
+      &::before {
+        background: url("../images/icons-refbook/ref-repair.png");
+        width: 77px;
+        height: 80px;
+      }
+    }
+
+    &-service_company {
+      &::before {
+        background: url("../images/icons-refbook/ref-service_company.png");
+        width: 73px;
+        height: 80px;
+      }
+    }
+  }
+
+  &__acc-head span {
+    width: 200px;
+    font-weight: normal;
+    color: #d20a11;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-shadow: 0px 4px 3px rgba(211, 9, 9, 0.623),
+      0px 8px 13px rgba(199, 6, 6, 0.59), 0px 18px 23px rgba(211, 10, 10, 0.671);
+  }
+
+  &__acc-text {
+    margin-top: 16px;
+    color: #163e6c;
+  }
+
+  &__acc-head::before,
+  &__acc-head::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0px;
+    width: 18px;
+    height: 2px;
+    background-color: #d20a11;
+    border-radius: 2px;
+    box-shadow: 0px 2px 3px rgba(211, 9, 9, 0.623),
+      0px 6px 13px rgba(199, 6, 6, 0.59), 0px 18px 23px rgba(211, 10, 10, 0.671);
+  }
+
+  &__acc-head::after {
+    transform: rotate(90deg);
+    transition: all 0.3s;
+  }
+
+  &__acc-link--active &__acc-head::after {
+    transform: rotate(0deg);
+  }
+
+  &__image {
+    flex-shrink: 0;
+  }
+
+  &__image img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.handbook {
+  padding: 30px 0;
+
+  &__inner {
+    max-width: 700px;
+    margin: 0 auto;
+    border: 2px solid #163e6c;
+    border-radius: 15px;
+    box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18;
+  }
+
+  &__header {
+    padding: 30px 20px 30px 120px;
+    background-color: #163e6c;
+    font-size: 2.2rem;
+    font-weight: bold;
+    font-style: italic;
+    line-height: 1.6;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    color: #ebe6d6;
+    text-align: center;
+    text-shadow: 0px 4px 3px rgba(9, 164, 211, 0.623),
+      0px 8px 13px rgba(6, 151, 199, 0.59),
+      0px 18px 23px rgba(10, 187, 211, 0.671);
+  }
+
+  &__content {
+    padding: 30px;
+  }
+
+  &__data {
+    margin-bottom: 50px;
+  }
+
+  &__form-error {
+    color: red;
+  }
+
+  &__form-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    grid-template-rows: auto;
+    gap: 2%;
+    margin-bottom: 10px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  &__form-label {
+    text-align: right;
+    line-height: 1;
+  }
+
+  &__form-input {
+    #id_name {
+      width: 100%;
+      height: 30px;
+      background-color: #163e6c;
+      color: #ebe6d6;
+      padding: 0 10px;
+    }
+    #id_description {
+      width: 100%;
+      background-color: #163e6c;
+      color: #ebe6d6;
+      padding: 10px;
+    }
+  }
+
+  &__button-area {
+    height: 200px;
+    margin: -30px;
+    position: relative;
+    display: flex;
+    align-items: end;
+    z-index: 11;
+
+    span::after {
+      content: "";
+      background: url("../images/directories/wave(3).svg") bottom / cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  &__btn {
+    font-size: 1.4rem;
+    width: 300px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-right: 40px;
+    background: #163e6c;
+    color: #ebe6d6;
+    position: relative;
+    box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18,
+      -5px -5px 10px #3185d5, inset 5px 5px 8px -4px #3185d5;
+    text-shadow: 0px 4px 3px rgba(9, 164, 211, 0.623),
+      0px 8px 13px rgba(6, 151, 199, 0.59),
+      0px 18px 23px rgba(10, 187, 211, 0.671);
+    cursor: pointer;
+
+    &:active {
+      box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18,
+        inset -6px -6px 8px 0 #3185d5, -5px -5px 10px #3185d5,
+        inset 5px 5px 8px -4px #3185d5, inset 6px 6px 8px 0 #020d18;
+    }
+
+    &:hover {
+      font-size: 1.5rem;
+    }
+
+    &:active {
+      font-size: 1.3rem;
+    }
+  }
+
+  &__bottom {
+    height: 10px;
+    background-color: #163e6c;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+
+  &__underneath {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__underneath-up {
+    height: 200px;
+    display: flex;
+    align-items: end;
+    position: relative;
+
+    span::after {
+      content: "";
+      background: url("../images/crud/wave_UP.svg") bottom / cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  &__underneath-down {
+    height: 200px;
+    display: flex;
+    align-items: start;
+    position: relative;
+
+    span::after {
+      content: "";
+      background: url("../images/crud/wave_DEL.svg") bottom / cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  &__content-delete {
+    padding-right: 0 5px 0 0;
+  }
+
+  &__bottom-delete {
+    position: relative;
+    height: 200px;
+    border-radius: 5px;
+
+    &::after {
+      content: "";
+      background: url("../images/crud/wave-delete.svg") bottom / cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+  }
+
+  &__bottom-line {
+    background-color: #d20a11;
+    height: 20px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+
+  &__delete {
+    margin: 0 auto;
+    font-size: 1.4rem;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #d20a11;
+    color: #ebe6d6;
+    position: relative;
+    box-shadow: 5px 5px 10px #5d0808, inset -5px -5px 8px -4px #4f0707,
+      -5px -5px 10px #e45757, inset 5px 5px 8px -4px #e04b4b;
+    text-shadow: 0px 4px 3px rgba(211, 9, 9, 0.623),
+      0px 8px 13px rgba(199, 6, 6, 0.59), 0px 18px 23px rgba(211, 10, 10, 0.671);
+    cursor: pointer;
+    z-index: 11;
+    margin-top: 80px;
+
+    input {
+      width: 280px;
+      height: 70px;
+      background: none;
+      font-size: 1.6rem;
+      background: #d20a11;
+      color: #ebe6d6;
+      cursor: pointer;
+
+      &:hover {
+        font-size: 1.7rem;
+      }
+
+      &:active {
+        font-size: 1.5rem;
+      }
+    }
+
+    &:active {
+      box-shadow: 5px 5px 10px #490606, inset -5px -5px 8px -4px #560707,
+        inset -6px -6px 8px 0 #dc6868, -5px -5px 10px #e03e3e,
+        inset 5px 5px 8px -4px #d53131, inset 6px 6px 8px 0 #5f0a0a;
+    }
+  }
+
+  &__delete-read {
+    margin: 0 auto;
+    font-size: 1.4rem;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #d20a11;
+    color: #ebe6d6;
+    position: relative;
+    box-shadow: 5px 5px 10px #5d0808, inset -5px -5px 8px -4px #4f0707,
+      -5px -5px 10px #e45757, inset 5px 5px 8px -4px #e04b4b;
+    text-shadow: 0px 4px 3px rgba(211, 9, 9, 0.623),
+      0px 8px 13px rgba(199, 6, 6, 0.59), 0px 18px 23px rgba(211, 10, 10, 0.671);
+    cursor: pointer;
+    z-index: 11;
+  }
+}
+
+.sign-update {
+  position: relative;
+
+  &::before {
+    content: "";
+    background: url("../../crm_app/images/icons/sign_update.png") no-repeat;
+    width: 32px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 0%;
+    left: 0%;
+  }
+}
+
+.sign-add {
+  position: relative;
+
+  &::before {
+    content: "";
+    background: url("../../crm_app/images/icons/sign_add.png") no-repeat;
+    width: 32px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 0%;
+    left: 0%;
+  }
+}
+
+.sign-delete {
+  position: relative;
+
+  &::before {
+    content: "";
+    background: url("../../crm_app/images/icons/sign_delete.png") no-repeat;
+    width: 32px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 0%;
+    left: 0%;
+  }
+}
+
+// ---------------- Variations of the Headers -----------------
+.header {
+  &-machine {
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../../crm_app/images/icons/title-machine.png") no-repeat;
+      width: 120px;
+      height: 80px;
+      display: block;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 3%;
+    }
+  }
+
+  &-engine {
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../images/icons-refbook/ref-engine.png") no-repeat;
+      width: 110px;
+      height: 80px;
+      display: block;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 3%;
+    }
+  }
+
+  &-transmission {
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../images/icons-refbook/ref-transmission.png");
+      width: 80px;
+      height: 80px;
+      display: block;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 3%;
+    }
+  }
+
+  &-drive_axle {
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../images/icons-refbook/ref-drive_axle.png");
+      width: 80px;
+      height: 80px;
+      display: block;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 3%;
+    }
+  }
+
+  &-steering_axle {
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../images/icons-refbook/ref-steering_axle.png");
+      width: 80px;
+      height: 80px;
+      display: block;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 3%;
+    }
+  }
+
+  &-maintenance_type {
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../images/icons-refbook/ref-maintenance.png");
+      width: 82px;
+      height: 80px;
+      display: block;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 3%;
+    }
+  }
+
+  &-breakdown {
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../images/icons-refbook/ref-breakdown.png");
+      width: 90px;
+      height: 80px;
+      display: block;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 3%;
+    }
+  }
+
+  &-recovery_method {
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../images/icons-refbook/ref-repair.png");
+      width: 77px;
+      height: 80px;
+      display: block;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 3%;
+    }
+  }
+
+  &-service_company {
+    position: relative;
+
+    &::after {
+      content: "";
+      background: url("../images/icons-refbook/ref-service_company.png");
+      width: 73px;
+      height: 80px;
+      display: block;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 3%;
+    }
+  }
+}
+
+/* ======================================================= */
+/* ==================== ADAPTATION ======================= */
+/* ======================================================= */
+
+@media (max-width: 1500px) {
+  .directory {
+    &__description-db {
+      font-size: 1rem;
+      margin-bottom: 200px;
+    }
+  }
+}
+
+/* ======================= 1320 ========================== */
+
+@media (max-width: 1320px) {
+  .directory-head {
+    &__image {
+      width: 250px;
+    }
+    &__title {
+      font-size: 3.5rem;
+    }
+  }
+}
+
+/* ======================= 1250 ========================== */
+
+@media (max-width: 1250px) {
+  .directory {
+    &__image {
+      height: 25%;
+      align-self: center;
+    }
+
+    &__description {
+      padding-left: 0;
+    }
+  }
+
+  .btn {
+    margin-top: -20px;
+  }
+}
+
+/* ======================= 1030 ========================== */
+
+@media (max-width: 1030px) {
+  .directory {
+    &__content {
+      flex-direction: column;
+    }
+
+    &__set {
+      width: 100%;
+      padding-bottom: 0;
+    }
+
+    &__name {
+      margin-top: 50px;
+    }
+
+    &__name-db {
+      height: 80px;
+    }
+
+    &__description {
+      width: 100%;
+      margin-bottom: 20px;
+      padding-left: 50px;
+    }
+
+    &__description-db {
+      font-size: 1rem;
+      margin-bottom: 150px;
+    }
+  }
+
+  .refbook {
+    &__image {
+      width: 150px;
+    }
+
+    &__title {
+      font-size: 3.5rem;
+      padding-left: 50px;
+    }
+  }
+
+  .navigate-to {
+    height: 400px;
+  }
+}
+
+/* ======================= 900 ========================== */
+
+@media (max-width: 900px) {
+  .directory-head {
+    &__title {
+      font-size: 3rem;
+    }
+  }
+
+  .directories {
+    &__col {
+      &:nth-child(2) {
+        font-size: 0.8rem;
+        padding: 0;
+        padding-right: 10px;
+      }
+    }
+  }
+
+  .refbook {
+    &__acc-link {
+      padding-left: 0;
+    }
+
+    &__acc-head {
+      font-size: 1.6rem;
+      padding-left: 30px;
+
+      > p {
+        height: 80px;
+        padding-left: 85px;
+        margin-left: 5px;
+
+        &::before {
+          top: 20px;
+        }
+      }
+    }
+
+    &__acc-head span {
+      width: 160px;
+    }
+
+    &__icon {
+      &-machine {
+        &::before {
+          background: url("../images/icons-refbook/ref-machine-small.png");
+          width: 59px;
+          height: 40px;
+        }
+      }
+
+      &-engine {
+        &::before {
+          background: url("../images/icons-refbook/ref-engine-small.png");
+          width: 55px;
+          height: 40px;
+        }
+      }
+
+      &-transmission {
+        &::before {
+          background: url("../images/icons-refbook/ref-transmission-small.png");
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      &-drive_axle {
+        &::before {
+          background: url("../images/icons-refbook/ref-drive_axle-small.png");
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      &-steering_axle {
+        &::before {
+          background: url("../images/icons-refbook/ref-steering_axle-small.png");
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      &-maintenanceType {
+        &::before {
+          background: url("../images/icons-refbook/ref-maintenance-small.png");
+          width: 41px;
+          height: 40px;
+        }
+      }
+
+      &-breakdown {
+        &::before {
+          background: url("../images/icons-refbook/ref-breakdown-small.png");
+          width: 45px;
+          height: 40px;
+        }
+      }
+
+      &-recovery_method {
+        &::before {
+          background: url("../images/icons-refbook/ref-repair-small.png");
+          width: 38px;
+          height: 40px;
+        }
+      }
+
+      &-service_company {
+        &::before {
+          background: url("../images/icons-refbook/ref-service_company-small.png");
+          width: 36px;
+          height: 40px;
+        }
+      }
+    }
+  }
+
+  .directory {
+    &__change {
+      flex-direction: column;
+    }
+
+    &__delete {
+      margin-top: 0;
+    }
+  }
+}
+
+/* ======================= 800 ========================== */
+
+@media (max-width: 800px) {
+  .directory {
+    &__description-db {
+      margin-bottom: 80px;
+      font-size: 0.8rem;
+      line-height: 1.2;
+    }
+
+    &__set {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    &__description {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  .directories {
+    &__head {
+      height: 50px;
+      font-size: 1rem;
+      font-weight: normal;
+    }
+  }
+
+  .btn_back_to_list {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .btn_back,
+  .btn_forward,
+  .btn_back_to_list {
+    font-size: 1.2rem;
+  }
+  .btn {
+    &:active {
+      font-size: 1.15rem;
+    }
+  }
+
+  .refbook {
+    &__acc-head {
+      font-size: 1.3rem;
+    }
+
+    &__acc-head span {
+      width: 140px;
+    }
+  }
+}
+
+/* ======================= 750 ========================== */
+
+@media (max-width: 750px) {
+  .handbook {
+    &__header {
+      font-size: 1.5rem;
+    }
+
+    &__form-row {
+      grid-template-columns: 60px 1fr;
+    }
+
+    &__form-label {
+      font-size: 0.9rem;
+    }
+  }
+}
+/* ======================= 700 ========================== */
+
+@media (max-width: 700px) {
+  .navigate-to {
+    height: 300px;
+    margin: 15px 0px -50px 0px;
+
+    .btn:after {
+      left: -44%;
+    }
+  }
+
+  .directory {
+    &__buttons {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .btn {
+      margin: 0 auto 50px auto;
+    }
+  }
+
+  .directory {
+    &__image {
+      height: 250px;
+    }
+  }
+
+  .directories {
+    &__col {
+      ol,
+      ul li {
+        margin-left: 30px;
+      }
+    }
+  }
+
+  .refbook {
+    &__image {
+      width: 100px;
+    }
+
+    &__title {
+      font-size: 2.5rem;
+      padding-left: 40px;
+    }
+  }
+}
+
+/* ======================= 650 ========================== */
+
+@media (max-width: 650px) {
+  .refbook {
+    &__acc-head {
+      font-size: 1rem;
+      padding-left: 20px;
+    }
+
+    &__acc-head span {
+      width: 100px;
+    }
+
+    &__acc-head::before,
+    &__acc-head::after {
+      width: 9px;
+      height: 1px;
+    }
+  }
+}
+
+/* ======================= 600 ========================== */
+
+@media (max-width: 600px) {
+  .directory-head {
+    &__title {
+      font-size: 2rem;
+    }
+  }
+
+  .directories {
+    &__head {
+      font-size: 0.7rem;
+      &:nth-child(1) {
+        width: 15%;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      &:nth-child(2) {
+        width: 85%;
+      }
+    }
+
+    &__col {
+      &:nth-child(odd) {
+        font-size: 0.9rem;
+        font-weight: normal;
+        transform: rotate(-90deg);
+      }
+
+      &:nth-child(1) {
+        width: 15%;
+      }
+
+      &:nth-child(2) {
+        width: 85%;
+      }
+    }
+  }
+
+  .directory {
+    &__image {
+      height: 220px;
+    }
+
+    &__name-db {
+      font-size: 1.6rem;
+    }
+
+    &__description-db {
+      ol li,
+      ul li {
+        margin-left: 30px;
+      }
+    }
+
+    &__admin-update,
+    &__admin-delete {
+      width: 90%;
+    }
+  }
+}
+
+/* ======================= 500 ========================== */
+
+@media (max-width: 500px) {
+  .refbook {
+    &__image {
+      width: 70px;
+    }
+
+    &__title {
+      font-size: 2rem;
+      padding-left: 20px;
+    }
+  }
+
+  .handbook {
+    &__content {
+      padding: 10px;
+      padding-right: 20px;
+    }
+
+    &__button-area {
+      margin: -10px;
+      margin-right: -20px;
+    }
+
+    &__header {
+      font-size: 1.2rem;
+    }
+
+    &__form-row {
+      grid-template-columns: 60px 1fr;
+    }
+
+    &__form-label {
+      font-size: 0.8rem;
+    }
+
+    &__btn {
+      font-size: 1.2rem;
+    }
+  }
+
+  .directory {
+    &__admin-add {
+      width: 90%;
+    }
+  }
+}
+
+/* ======================= 450 ========================== */
+
+@media (max-width: 450px) {
+  .directory-head {
+    &__image {
+      width: 150px;
+    }
+
+    &__title {
+      font-size: 1.5rem;
+    }
+  }
+
+  .directory {
+    &__image {
+      height: 150px;
+    }
+
+    &__name-title,
+    &__description-title {
+      font-size: 1.1rem;
+    }
+
+    &__name-db {
+      height: 70px;
+      font-size: 1.2rem;
+    }
+
+    &__admin-update,
+    &__admin-delete {
+      padding-right: 70px;
+      font-size: 1.3rem;
+    }
+  }
+
+  .btn_back,
+  .btn_forward {
+    width: 220px;
+  }
+
+  .refbook {
+    &__acc-head {
+      font-size: 0.8rem;
+
+      > p {
+        height: 60px;
+        padding-left: 70px;
+
+        &::before {
+          top: 10px;
+          left: 10px;
+        }
+      }
+    }
+
+    &__acc-head span {
+      width: 80px;
+    }
+  }
+
+  .handbook {
+    &__delete {
+      input {
+        width: 190px;
+        height: 50px;
+        background: none;
+        font-size: 1rem;
+
+        &:hover {
+          font-size: 1.1rem;
+        }
+
+        &:active {
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .form-navigate {
+      width: 200px;
+      height: 50px;
+    }
+  }
+}
+
+/* ======================= 400 ========================== */
+
+@media (max-width: 400px) {
+  .refbook {
+    &__acc-head {
+      font-size: 0.6rem;
+
+      > p {
+        height: 60px;
+        padding-left: 70px;
+      }
+    }
+
+    &__acc-head span {
+      width: 60px;
+    }
+  }
+
+  .handbook {
+    &__header {
+      font-size: 1rem;
+    }
+
+    &__btn {
+      font-size: 1rem;
+      width: 200px;
+    }
+  }
+
+  .directory {
+    &__admin-add {
+      padding-right: 55px;
+      font-size: 1.2rem;
+      text-align: center;
+
+      &::after {
+        right: 15px;
+      }
+    }
+  }
+}
+
+/* ======================= 350 ========================== */
+
+@media (max-width: 350px) {
+  .container {
+    padding: 0px 10px;
+  }
+
+  .directory-head {
+    &__title {
+      font-size: 1rem;
+    }
+  }
+
+  .btn_back_to_list {
+    width: 230px;
+    font-size: 1rem;
+  }
+  .btn {
+    &:active {
+      font-size: 0.95rem;
+    }
+  }
+  .forward {
+    width: 220px;
+    padding-right: 30px;
+  }
+
+  .directory {
+    &__name-db {
+      font-size: 0.9rem;
+    }
+
+    &__admin-update,
+    &__admin-delete {
+      padding-right: 55px;
+      font-size: 1.2rem;
+      text-align: center;
+
+      &::after {
+        right: 15px;
+      }
+    }
+  }
+
+  .refbook {
+    &__image {
+      width: 50px;
+    }
+
+    &__title {
+      font-size: 1.5rem;
+    }
+  }
+
+  .handbook {
+    &__header {
+      font-size: 0.8rem;
+    }
+  }
+}

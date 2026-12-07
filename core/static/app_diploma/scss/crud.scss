@@ -1,0 +1,813 @@
+.crud {
+  padding: 30px 0;
+
+  &__inner {
+    max-width: 700px;
+    margin: 0 auto;
+    border: 2px solid #163e6c;
+    border-radius: 15px;
+    box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18;
+  }
+
+  &__header {
+    padding: 30px 20px 30px 120px;
+    background-color: #163e6c;
+    font-size: 2.2rem;
+    font-weight: bold;
+    font-style: italic;
+    line-height: 1.6;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    color: #ebe6d6;
+    text-align: center;
+    text-shadow: 0px 4px 3px rgba(9, 164, 211, 0.623),
+      0px 8px 13px rgba(6, 151, 199, 0.59),
+      0px 18px 23px rgba(10, 187, 211, 0.671);
+  }
+
+  &__content {
+    padding: 30px;
+  }
+
+  &__set {
+    margin: 0px -10px 20px -10px;
+    padding: 10px;
+    border: 1px solid #163e6c;
+    border-radius: 10px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__set-title {
+  }
+
+  &__data {
+    margin-bottom: 50px;
+  }
+
+  &__form-error {
+    color: red;
+  }
+
+  &__form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 49%);
+    grid-template-rows: auto;
+    gap: 2%;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+
+  &__form-label {
+    text-align: right;
+    line-height: 1;
+  }
+
+  &__form-input {
+    #id_modelMachine,
+    #id_serialNumber,
+    #id_modelEngine,
+    #id_serialNumberEngine,
+    #id_modelTransmission,
+    #id_serialTransmission,
+    #id_modelDriveAxle,
+    #id_serialDriveAxle,
+    #id_modelSteeringAxle,
+    #id_serialSteeringAxle,
+    #id_deliveryContract,
+    #id_shipmentDate,
+    #id_consignee,
+    #id_deliveryAddress,
+    #id_client,
+    #id_serviceCompany {
+      width: 100%;
+      height: 30px;
+      background-color: #163e6c;
+      color: #ebe6d6;
+      padding: 0 10px;
+    }
+    #id_additionalOptions {
+      width: 100%;
+      background-color: #163e6c;
+      color: #ebe6d6;
+      padding: 0 10px;
+    }
+
+    #id_type,
+    #id_maintenanceDate,
+    #id_operatingTime,
+    #id_workOrder,
+    #id_workOrderDate,
+    #id_executor,
+    #id_machine {
+      width: 100%;
+      height: 30px;
+      background-color: #163e6c;
+      color: #ebe6d6;
+      padding: 0 10px;
+    }
+
+    #id_breakdownDate,
+    #id_breakdownNode,
+    #id_recoveryMethod,
+    #id_recoverDate {
+      width: 100%;
+      height: 30px;
+      background-color: #163e6c;
+      color: #ebe6d6;
+      padding: 0 10px;
+    }
+
+    #id_breakdownDescription,
+    #id_usedSpareParts {
+      width: 100%;
+      background-color: #163e6c;
+      color: #ebe6d6;
+      padding: 0 10px;
+    }
+  }
+
+  &__button-area {
+    height: 200px;
+    margin: -30px;
+    position: relative;
+    display: flex;
+    align-items: end;
+    z-index: 11;
+
+    span::after {
+      content: "";
+      background: url("../images/directories/wave(3).svg") bottom / cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  &__btn {
+    font-size: 1.4rem;
+    width: 300px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-right: 40px;
+    background: #163e6c;
+    color: #ebe6d6;
+    position: relative;
+    box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18,
+      -5px -5px 10px #3185d5, inset 5px 5px 8px -4px #3185d5;
+    text-shadow: 0px 4px 3px rgba(9, 164, 211, 0.623),
+      0px 8px 13px rgba(6, 151, 199, 0.59),
+      0px 18px 23px rgba(10, 187, 211, 0.671);
+    cursor: pointer;
+
+    &:active {
+      box-shadow: 5px 5px 10px #020d18, inset -5px -5px 8px -4px #020d18,
+        inset -6px -6px 8px 0 #3185d5, -5px -5px 10px #3185d5,
+        inset 5px 5px 8px -4px #3185d5, inset 6px 6px 8px 0 #020d18;
+    }
+
+    &:hover {
+      font-size: 1.5rem;
+    }
+
+    &:active {
+      font-size: 1.3rem;
+    }
+  }
+
+  &__bottom {
+    height: 10px;
+    background-color: #163e6c;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+
+  &__underneath {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__underneath-up {
+    height: 200px;
+    display: flex;
+    align-items: end;
+    position: relative;
+
+    span::after {
+      content: "";
+      background: url("../images/crud/wave_UP.svg") bottom / cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  &__underneath-down {
+    height: 200px;
+    display: flex;
+    align-items: start;
+    position: relative;
+
+    span::after {
+      content: "";
+      background: url("../images/crud/wave_DEL.svg") bottom / cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+}
+
+.column-left {
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+
+.column-right {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.empty-blue {
+  height: 30px;
+  background-color: #163e6c;
+}
+
+.empty-red {
+  height: 30px;
+  background-color: #d20a11;
+}
+
+.prior-navigate {
+  width: 90%;
+  margin: 0px auto;
+  padding: 0px 80px;
+  &:hover {
+    font-size: 1.5rem;
+  }
+
+  &:active {
+    font-size: 1.3rem;
+  }
+}
+
+.form-navigate {
+  width: 300px;
+}
+
+.in-form {
+  margin: 0 0 20px 30px;
+}
+
+// ---------------- Variations of the Headers -----------------
+.header-machine {
+  position: relative;
+
+  &::after {
+    content: "";
+    background: url("../../crm_app/images/icons/title-machine.png") no-repeat;
+    width: 120px;
+    height: 80px;
+    display: block;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 3%;
+  }
+}
+
+.header-maintenance {
+  position: relative;
+
+  &::after {
+    content: "";
+    background: url("../../crm_app/images/icons/title-maintanance.png")
+      no-repeat;
+    width: 80px;
+    height: 80px;
+    display: block;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 3%;
+  }
+}
+
+.header-claim {
+  position: relative;
+
+  &::after {
+    content: "";
+    background: url("../../crm_app/images/icons/title-claim.png") no-repeat;
+    width: 83px;
+    height: 80px;
+    display: block;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 3%;
+  }
+}
+
+.sign-update {
+  position: relative;
+
+  &::before {
+    content: "";
+    background: url("../../crm_app/images/icons/sign_update.png") no-repeat;
+    width: 32px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 0%;
+    left: 0%;
+  }
+}
+
+.sign-add {
+  position: relative;
+
+  &::before {
+    content: "";
+    background: url("../../crm_app/images/icons/sign_add.png") no-repeat;
+    width: 32px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 0%;
+    left: 0%;
+  }
+}
+
+.sign-delete {
+  position: relative;
+
+  &::before {
+    content: "";
+    background: url("../../crm_app/images/icons/sign_delete.png") no-repeat;
+    width: 32px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 0%;
+    left: 0%;
+  }
+}
+
+// ---------------- Variations of the Buttons -----------------
+
+.btn-add {
+  &::after {
+    content: "";
+    background: url("../../crm_app/images/icons/add.png") no-repeat;
+    width: 27px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 55%;
+    transform: translateY(-50%);
+    right: 20%;
+  }
+
+  &:hover::after {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  &:active::after {
+    transform: translateY(-50%) scale(0.9);
+  }
+}
+
+.btn-update {
+  &::after {
+    content: "";
+    background: url("../../crm_app/images/icons/update.png") no-repeat;
+    width: 27px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 55%;
+    transform: translateY(-50%);
+    right: 5%;
+  }
+
+  &:hover::after {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  &:active::after {
+    transform: translateY(-50%) scale(0.9);
+  }
+}
+
+.btn-delete {
+  &::after {
+    content: "";
+    background: url("../../crm_app/images/icons/delete.png") no-repeat;
+    width: 27px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 55%;
+    transform: translateY(-50%);
+    right: 5%;
+  }
+
+  &:hover::after {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  &:active::after {
+    transform: translateY(-50%) scale(0.9);
+  }
+
+  &:active {
+    box-shadow: 5px 5px 10px #490606, inset -5px -5px 8px -4px #560707,
+      inset -6px -6px 8px 0 #dc6868, -5px -5px 10px #e03e3e,
+      inset 5px 5px 8px -4px #d53131, inset 6px 6px 8px 0 #5f0a0a;
+  }
+}
+
+.crud {
+  &__content-delete {
+    padding-right: 0 5px 0 0;
+  }
+
+  &__bottom-delete {
+    position: relative;
+    height: 200px;
+    border-radius: 5px;
+
+    &::after {
+      content: "";
+      background: url("../images/crud/wave-delete.svg") bottom / cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+  }
+
+  &__bottom-line {
+    background-color: #d20a11;
+    height: 20px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+
+  &__delete {
+    margin: 0 auto;
+    font-size: 1.4rem;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #d20a11;
+    color: #ebe6d6;
+    position: relative;
+    box-shadow: 5px 5px 10px #5d0808, inset -5px -5px 8px -4px #4f0707,
+      -5px -5px 10px #e45757, inset 5px 5px 8px -4px #e04b4b;
+    text-shadow: 0px 4px 3px rgba(211, 9, 9, 0.623),
+      0px 8px 13px rgba(199, 6, 6, 0.59), 0px 18px 23px rgba(211, 10, 10, 0.671);
+    cursor: pointer;
+    z-index: 11;
+    margin-top: 80px;
+
+    input {
+      width: 280px;
+      height: 70px;
+      background: none;
+      font-size: 1.6rem;
+      background: #d20a11;
+      color: #ebe6d6;
+      cursor: pointer;
+
+      &:hover {
+        font-size: 1.7rem;
+      }
+
+      &:active {
+        font-size: 1.5rem;
+      }
+    }
+
+    &:active {
+      box-shadow: 5px 5px 10px #490606, inset -5px -5px 8px -4px #560707,
+        inset -6px -6px 8px 0 #dc6868, -5px -5px 10px #e03e3e,
+        inset 5px 5px 8px -4px #d53131, inset 6px 6px 8px 0 #5f0a0a;
+    }
+  }
+
+  &__delete-read {
+    margin: 0 auto;
+    font-size: 1.4rem;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #d20a11;
+    color: #ebe6d6;
+    position: relative;
+    box-shadow: 5px 5px 10px #5d0808, inset -5px -5px 8px -4px #4f0707,
+      -5px -5px 10px #e45757, inset 5px 5px 8px -4px #e04b4b;
+    text-shadow: 0px 4px 3px rgba(211, 9, 9, 0.623),
+      0px 8px 13px rgba(199, 6, 6, 0.59), 0px 18px 23px rgba(211, 10, 10, 0.671);
+    cursor: pointer;
+    z-index: 11;
+  }
+}
+
+// ---------------- Calendar sign ---------------------------
+
+::-webkit-calendar-picker-indicator {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 24 24"><path fill="%23bbbbbb" d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>');
+}
+
+// -------------------- CRUD Read -------------------------
+
+.crud {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  &__col {
+    background-color: #163e6c;
+    color: #ebe6d6;
+    min-height: 60px;
+    font-size: 1.3rem;
+    padding: 20px;
+    border: 1px solid #ebe6d6;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+}
+
+.left-col {
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+
+.right-col {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+/* ======================================================= */
+/* ==================== ADAPTATION ======================= */
+/* ======================================================= */
+
+@media (max-width: 700px) {
+  .crud {
+    &__header {
+      font-size: 2rem;
+    }
+
+    &__col {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+/* ======================================================= */
+
+@media (max-width: 670px) {
+  .crud {
+    &__header {
+      font-size: 2rem;
+      padding-left: 120px;
+    }
+
+    &__form-row {
+      font-size: 0.8rem;
+    }
+
+    &__form-input {
+      font-size: 0.8rem;
+    }
+  }
+}
+
+/* ======================================================= */
+
+@media (max-width: 610px) {
+  .crud {
+    &__header {
+      font-size: 1.8rem;
+    }
+
+    &__col {
+      font-size: 0.9rem;
+    }
+  }
+
+  .prior-navigate {
+    padding: 0px 70px;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    &:hover {
+      font-size: 1.35rem;
+    }
+
+    &:active {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+/* ======================================================= */
+
+@media (max-width: 570px) {
+  .crud {
+    &__header {
+      font-size: 1.6rem;
+      line-height: 1.2;
+      padding-left: 155px;
+    }
+  }
+}
+
+/* ======================================================= */
+
+@media (max-width: 555px) {
+  .crud {
+    &__grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: 45px;
+      gap: 0;
+    }
+
+    &__col {
+      margin: 0;
+      justify-content: center;
+      font-size: 1.1rem;
+      line-height: 1;
+      text-align: center;
+
+      &:nth-child(2n + 1) {
+        background-color: #ebe6d6;
+        color: #163e6c;
+      }
+    }
+  }
+
+  .column-left {
+    padding-top: 0;
+  }
+}
+
+/* ======================================================= */
+
+@media (max-width: 520px) {
+  .prior-navigate {
+    padding: 0px 70px;
+    font-size: 1rem;
+
+    &:hover {
+      font-size: 1.1rem;
+    }
+
+    &:active {
+      font-size: 0.9rem;
+    }
+  }
+
+  .crud {
+    &__form-row {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__form-input {
+      min-width: 100%;
+    }
+  }
+}
+
+/* ======================================================= */
+
+@media (max-width: 460px) {
+  .crud {
+    &__header {
+      padding-left: 120px;
+    }
+  }
+  .prior-navigate {
+    padding: 0px 50px 0px 10px;
+    height: 60px;
+    font-size: 0.8rem;
+    &:hover {
+      font-size: 0.9rem;
+    }
+
+    &:active {
+      font-size: 0.7rem;
+    }
+  }
+}
+
+/* ======================================================= */
+
+@media (max-width: 440px) {
+  .crud {
+    &__delete {
+      input {
+        width: 190px;
+        height: 50px;
+        background: none;
+        font-size: 1rem;
+
+        &:hover {
+          font-size: 1.1rem;
+        }
+
+        &:active {
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .form-navigate {
+      width: 200px;
+      height: 50px;
+    }
+  }
+}
+
+/* ======================================================= */
+
+@media (max-width: 400px) {
+  .form-navigate {
+    font-size: 1.2rem;
+    width: 200px;
+    height: 60px;
+    line-height: 1;
+  }
+}
+
+/* ======================================================= */
+
+@media (max-width: 380px) {
+  .crud {
+    &__header {
+      font-size: 1.2rem;
+    }
+
+    &__header {
+      font-size: 1.2rem;
+      padding-left: 100px;
+    }
+
+    &__col {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* ======================================================= */
+
+@media (max-width: 305px) {
+  .crud {
+    &__header {
+      font-size: 1rem;
+    }
+  }
+
+  .form-navigate {
+    font-size: 1rem;
+    width: 150px;
+    height: 60px;
+  }
+
+  .prior-navigate {
+    height: 70px;
+  }
+}

@@ -1,0 +1,85 @@
+{% extends 'app_diploma/base.html' %}{% block content %}
+<div class="subtitle_in_tabs">
+  Выбрано: <br />Техническое Обслуживание с id
+  <span>{{ maintenance.id}}</span>
+  <br />
+  машины с Зав. №
+  <span>{{ maintenance.machine}}</span>
+</div>
+
+<div class="container">
+  <div class="crud">
+    <div class="crud__inner">
+      <div class="crud__header header-maintenance">{{title}}</div>
+      <div class="crud__content">
+        <div class="crud__grid">
+          <div class="crud__col left-col">Зав. № машины</div>
+          <div class="crud__col right-col">{{ maintenance.machine }}</div>
+        </div>
+        <div class="crud__grid">
+          <div class="crud__col left-col">Вид ТО</div>
+          <div class="crud__col right-col">{{ maintenance.type }}</div>
+        </div>
+        <div class="crud__grid">
+          <div class="crud__col left-col">Дата проведения ТО</div>
+          <div class="crud__col right-col">
+            {{ maintenance.maintenanceDate }}
+          </div>
+        </div>
+        <div class="crud__grid">
+          <div class="crud__col left-col">Наработка, м/час</div>
+          <div class="crud__col right-col">{{ maintenance.operatingTime }}</div>
+        </div>
+        <div class="crud__grid">
+          <div class="crud__col left-col">№ заказ-наряда</div>
+          <div class="crud__col right-col">{{ maintenance.workOrder }}</div>
+        </div>
+        <div class="crud__grid">
+          <div class="crud__col left-col">Дата заказ-наряда</div>
+          <div class="crud__col right-col">{{ maintenance.workOrderDate }}</div>
+        </div>
+        <div class="crud__grid">
+          <div class="crud__col left-col">Орг-ция, проводившая ТО</div>
+          <div class="crud__col right-col">{{ maintenance.executor }}</div>
+        </div>
+        <div class="crud__grid">
+          <div class="crud__col left-col">Клиент</div>
+          <div class="crud__col right-col">{{ maintenance.client }}</div>
+        </div>
+        <div class="crud__grid">
+          <div class="crud__col left-col">Сервисная компания</div>
+          <div class="crud__col right-col">
+            {{ maintenance.serviceCompany }}
+          </div>
+        </div>
+      </div>
+      <div class="crud__underneath">
+        {% if perms.app_diploma.change_maintenance %}
+        <div class="crud__underneath-up">
+          <span></span>
+          <a
+            class="crud__btn btn-update prior-navigate"
+            href="{% url 'update_maintenance' maintenance.pk %}"
+          >
+            Обновить эту запись о техническом обслуживании
+          </a>
+        </div>
+        <div class="empty-blue"></div>
+        {% endif %}{% if perms.app_diploma.delete_maintenance %}
+        <div class="empty-red"></div>
+        <div class="crud__underneath-down">
+          <span></span>
+          <a
+            class="crud__delete-read btn-delete prior-navigate"
+            href="{% url 'delete_maintenance' maintenance.pk %}"
+          >
+            Удалить эту запись о техническом обслуживании из базы данных
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
