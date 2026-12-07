@@ -1,3 +1,6 @@
 from django.shortcuts import render
 
-# Create your views here.
+
+def index(request):
+    data = {"title": "Finsweet"}
+    return render(request, "app_finsweet/index.html", data)
