@@ -19,7 +19,9 @@ def login_user(request):
             )
             return redirect("login")
     else:
-        return render(request, "authentication/login.html", context=context)
+        return render(
+            request, "app_diploma_members/authentication/login.html", context=context
+        )
 
 
 def logout_user(request):
